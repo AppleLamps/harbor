@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Audit — {{ agent_id }}{% endblock %}
+{% block content %}
+<h2>Audit Trail: {{ agent_id }}</h2>
+{% if receipts %}
+<table>
+    <thead>
+        <tr>
+            <th>Step</th>
+            <th>Action</th>
+            <th>Receipt ID</th>
+            <th>Timestamp</th>
+            <th>Sig Valid</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in receipts %}
+        <tr class="{{ 'sig-invalid' if not r.sig_valid else '' }}">
+            <td>{{ r.step }}</td>
+            <td>{{ r.action }}</td>
+            <td>{{ r.receipt_id[:12] }}…</td>
+            <td>{{ r.timestamp }}</td>
+            <td>{{ "✓" if r.sig_valid else "✗" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p><em>No audit receipts found for agent '{{ agent_id }}'.</em></p>
+{% endif %}
+{% endblock %}

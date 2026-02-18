@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:ai.pydantic.dev)",
+      "Bash(pip:*)",
+      "WebFetch(domain:pynacl.readthedocs.io)",
+      "Bash(python:*)",
+      "Bash(dir:*)",
+      "Bash(test:*)",
+      "Bash(ruff check:*)",
+      "Bash(harbor --help:*)"
+    ]
+  }
+}

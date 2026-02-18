@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Workflow {{ workflow.id }}{% endblock %}
+{% block content %}
+<h2>Workflow Details</h2>
+<dl>
+    <dt>ID</dt><dd>{{ workflow.id }}</dd>
+    <dt>Type</dt><dd>{{ workflow.type }}</dd>
+    <dt>Status</dt><dd class="badge-{{ workflow.status|lower }}">{{ workflow.status }}</dd>
+    <dt>Start Time</dt><dd>{{ workflow.start_time }}</dd>
+    <dt>Elapsed</dt><dd>{{ workflow.elapsed }}</dd>
+</dl>
+
+<h3>Step Log</h3>
+{% if steps %}
+<table>
+    <thead>
+        <tr><th>Step</th><th>Action</th><th>Result (truncated)</th></tr>
+    </thead>
+    <tbody>
+        {% for s in steps %}
+        <tr>
+            <td>{{ s.step }}</td>
+            <td>{{ s.action }}</td>
+            <td>{{ s.result[:200] }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p><em>No episodic log entries found.</em></p>
+{% endif %}
+
+<h3>Audit Trail</h3>
+{% if receipts %}
+<table>
+    <thead>
+        <tr><th>Step</th><th>Action</th><th>Receipt ID</th><th>Timestamp</th><th>Sig Valid</th></tr>
+    </thead>
+    <tbody>
+        {% for r in receipts %}
+        <tr class="{{ 'sig-invalid' if not r.sig_valid else '' }}">
+            <td>{{ r.step }}</td>
+            <td>{{ r.action }}</td>
+            <td>{{ r.receipt_id[:12] }}…</td>
+            <td>{{ r.timestamp }}</td>
+            <td>{{ "✓" if r.sig_valid else "✗" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p><em>No audit receipts found.</em></p>
+{% endif %}
+
+{% if workflow.status == "RUNNING" %}
+<h3>Human-in-the-Loop</h3>
+<form method="post" action="/workflows/{{ workflow.id }}/approve" style="display:inline">
+    <button type="submit">Approve</button>
+</form>
+<form method="post" action="/workflows/{{ workflow.id }}/reject" style="display:inline">
+    <button type="submit" style="background:#dc2626">Reject</button>
+</form>
+{% endif %}
+{% endblock %}

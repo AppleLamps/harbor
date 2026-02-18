@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Harbor — Agents{% endblock %}
+{% block content %}
+<h2>Agents</h2>
+{% if agents %}
+<table>
+    <thead>
+        <tr>
+            <th>Agent ID</th>
+            <th>Total Runs</th>
+            <th>Total Steps</th>
+            <th>Spend (USD)</th>
+            <th>Last Active</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in agents %}
+        <tr>
+            <td><a href="/audit/{{ a.agent_id }}">{{ a.agent_id }}</a></td>
+            <td>{{ a.total_runs }}</td>
+            <td>{{ a.total_steps }}</td>
+            <td>${{ "%.4f"|format(a.total_spend) }}</td>
+            <td>{{ a.last_active }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p><em>No agent data found. Run a workflow to see agents here.</em></p>
+{% endif %}
+{% endblock %}

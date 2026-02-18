@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Harbor — Workflows{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<section>
+    <dl>
+        <dt>Active Workflows</dt><dd>{{ stats.active }}</dd>
+        <dt>Total Agents</dt><dd>{{ stats.agents }}</dd>
+        <dt>Today's Spend</dt><dd>${{ "%.4f"|format(stats.spend) }}</dd>
+    </dl>
+</section>
+
+<h3>Recent Workflows</h3>
+<table
+    id="workflows-table"
+    hx-get="/"
+    hx-trigger="every 5s"
+    hx-target="#workflows-table"
+    hx-swap="outerHTML">
+    <thead>
+        <tr>
+            <th>Workflow ID</th>
+            <th>Agent</th>
+            <th>Status</th>
+            <th>Elapsed</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for wf in workflows %}
+        <tr>
+            <td><a href="/workflows/{{ wf.workflow_id }}">{{ wf.workflow_id }}</a></td>
+            <td>{{ wf.agent_id or "—" }}</td>
+            <td class="badge-{{ wf.status|lower }}">{{ wf.status }}</td>
+            <td>{{ wf.elapsed }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4"><em>No workflows found.</em></td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

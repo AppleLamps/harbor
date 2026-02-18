@@ -1,0 +1,22 @@
+site_name: Harbor
+site_description: Durable execution, hybrid memory, governance, and audit trails for LLM agents.
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: teal
+  features:
+    - navigation.instant
+    - navigation.sections
+    - content.code.copy
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Architecture: architecture.md
+  - Integrations:
+    - LangGraph: integrations/langgraph.md
+    - OpenAI ReAct: integrations/openai-react.md
+  - Governance: governance.md
+  - Memory: memory.md
+  - CLI Reference: cli.md
+  - API Reference: api-reference.md

@@ -5,6 +5,7 @@ LangGraph node execution, tool dispatch, and ReAct steps.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Callable
 from typing import Any
 
@@ -82,8 +83,6 @@ async def execute_langgraph_node(input: dict) -> dict:
 
         activity.logger.info(f"Executing LangGraph node: {node_name}")
 
-        import asyncio
-
         if asyncio.iscoroutinefunction(node_fn):
             state_update = await node_fn(state)
         else:
@@ -116,8 +115,6 @@ async def dispatch_tool(input: dict) -> dict:
             raise ValueError(f"Tool '{tool_name}' not found in registry. Available: {available}")
 
         activity.logger.info(f"Dispatching tool: {tool_name}")
-
-        import asyncio
 
         if asyncio.iscoroutinefunction(tool_fn):
             result = await tool_fn(**arguments)
@@ -178,6 +175,7 @@ async def agent_step_with_tools(input: dict) -> dict:
                 tool_calls_out.append(
                     {
                         "id": tc.id,
+                        "type": "function",
                         "function": {
                             "name": tc.function.name,
                             "arguments": tc.function.arguments,

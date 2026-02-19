@@ -22,10 +22,10 @@ logger = structlog.get_logger()
 # Module-level tracer — no-op until setup_telemetry() is called by the worker process
 _tracer = trace.get_tracer("harbor.activities")
 
-# Module-level defaults — overridden by Runtime when starting a worker
+# Module-level defaults — None until configure() is called by Runtime before the worker starts
 _openai_client = None
-_episodic = EpisodicMemory()
-_semantic = SemanticMemory()
+_episodic: EpisodicMemory | None = None
+_semantic: SemanticMemory | None = None
 _action_signer: ActionSigner | None = None
 _pg_pool: asyncpg.Pool | None = None
 

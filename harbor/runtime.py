@@ -10,6 +10,7 @@ import redis.asyncio as redis
 import structlog
 from temporalio.client import Client
 from temporalio.worker import Worker
+from temporalio.worker.workflow_sandbox import SandboxedWorkflowRunner, SandboxRestrictions
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from harbor.decorator import AgentSpec
@@ -228,6 +229,18 @@ class Runtime:
             task_queue=TASK_QUEUE,
             workflows=workflows,
             activities=activity_list,
+            workflow_runner=SandboxedWorkflowRunner(
+                restrictions=SandboxRestrictions.default.with_passthrough_modules(
+                    "tenacity",
+                    "tornado",
+                    "opentelemetry",
+                    "structlog",
+                    "rich",
+                    "numpy",
+                    "asyncpg",
+                    "pgvector",
+                )
+            ),
         )
         logger.info("runtime.worker_created", task_queue=TASK_QUEUE)
         return worker

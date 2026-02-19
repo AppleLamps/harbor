@@ -64,6 +64,7 @@ def postgres_dsn(postgres_container):
 TASK_QUEUE = "test-full-run"
 
 
+@pytest.mark.integration
 @skip_no_docker
 @pytest.mark.timeout(120)
 async def test_full_5_step_workflow(redis_url, postgres_dsn):
@@ -183,6 +184,7 @@ async def test_full_5_step_workflow(redis_url, postgres_dsn):
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 @skip_no_docker
 @pytest.mark.timeout(30)
 async def test_episodic_stream_operations(redis_url):
@@ -232,6 +234,7 @@ async def test_episodic_stream_operations(redis_url):
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 @skip_no_docker
 @pytest.mark.timeout(30)
 async def test_semantic_upsert_and_search(postgres_dsn):

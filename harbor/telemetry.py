@@ -7,7 +7,7 @@ from opentelemetry.sdk.metrics import MeterProvider
 from opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
-from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter
+from opentelemetry.sdk.trace.export import BatchSpanProcessor
 
 _telemetry_initialized = False
 
@@ -31,20 +31,18 @@ def setup_telemetry(
     resource = Resource.create({"service.name": service_name})
 
     # ── Span exporter ──────────────────────────────────────────────────────────
+    tracer_provider = TracerProvider(resource=resource)
     if otlp_endpoint:
         try:
             from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import (
                 OTLPSpanExporter,
             )
 
-            span_exporter = OTLPSpanExporter(endpoint=otlp_endpoint)
+            tracer_provider.add_span_processor(
+                BatchSpanProcessor(OTLPSpanExporter(endpoint=otlp_endpoint))
+            )
         except ImportError:
-            span_exporter = ConsoleSpanExporter()
-    else:
-        span_exporter = ConsoleSpanExporter()
-
-    tracer_provider = TracerProvider(resource=resource)
-    tracer_provider.add_span_processor(BatchSpanProcessor(span_exporter))
+            pass
     trace.set_tracer_provider(tracer_provider)
 
     # ── Metric exporter ────────────────────────────────────────────────────────
@@ -56,16 +54,16 @@ def setup_telemetry(
 
             metric_exporter = OTLPMetricExporter(endpoint=otlp_endpoint)
         except ImportError:
-            from opentelemetry.sdk.metrics.export import ConsoleMetricExporter
-
-            metric_exporter = ConsoleMetricExporter()
+            metric_exporter = None
     else:
-        from opentelemetry.sdk.metrics.export import ConsoleMetricExporter
+        metric_exporter = None
 
-        metric_exporter = ConsoleMetricExporter()
-
-    reader = PeriodicExportingMetricReader(metric_exporter, export_interval_millis=30_000)
-    meter_provider = MeterProvider(resource=resource, metric_readers=[reader])
+    metric_readers = (
+        [PeriodicExportingMetricReader(metric_exporter, export_interval_millis=30_000)]
+        if metric_exporter
+        else []
+    )
+    meter_provider = MeterProvider(resource=resource, metric_readers=metric_readers)
     metrics.set_meter_provider(meter_provider)
 
     # ── Metrics instruments ────────────────────────────────────────────────────

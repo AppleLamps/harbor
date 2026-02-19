@@ -8,8 +8,25 @@ dist/
 build/
 *.egg-info/
 site/
+
+# Keys and secrets
 *.key
+*.pub
 *.pem
 .env
+.env.local
+.env.*.local
+
+# Runtime / OS
 .harbor/
 .DS_Store
+Thumbs.db
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Logs and temp output
+*.log
+*.tmp

@@ -5,6 +5,7 @@
 | `hello_agent/` | Basic ReAct loop with checkpointing and governance | `python -m examples.hello_agent.main --steps 5` | 5-step think/act/observe/synthesize loop with signed receipts |
 | `langgraph_agent/` | LangGraph DAG (research->analyze->summarize) with durable execution | `python -m examples.langgraph_agent.main` | 3-node pipeline with governance and audit trail |
 | `react_agent/` | OpenAI function-calling agent with tool dispatch | `python -m examples.react_agent.main` | Multi-step tool use (web_search, calculator) with policy enforcement |
+| `research_agent/` | Full system demo: episodic memory, semantic compaction, policy enforcement, Ed25519 audit | `python examples/research_agent/main.py "quantum computing"` | Live step stream, final report, audit receipt table, system verification checklist |
 
 ## Prerequisites
 

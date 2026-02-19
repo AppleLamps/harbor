@@ -14,7 +14,8 @@ from harbor.models import ActionReceipt
 
 logger = structlog.get_logger()
 
-_DEFAULT_KEY_DIR = Path.home() / ".harbor" / "keys"
+def _default_key_dir() -> Path:
+    return Path.home() / ".harbor" / "keys"
 
 ENSURE_TABLE_SQL = """
 CREATE TABLE IF NOT EXISTS action_receipts (
@@ -35,7 +36,7 @@ class ActionSigner:
 
     def __init__(self, key_path: str | None = None):
         if key_path is None:
-            key_path = str(_DEFAULT_KEY_DIR / "agent.key")
+            key_path = str(_default_key_dir() / "agent.key")
 
         key_file = Path(key_path)
         pub_file = key_file.with_suffix(".pub")

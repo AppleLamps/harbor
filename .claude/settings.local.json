@@ -11,7 +11,9 @@
       "Bash(dir:*)",
       "Bash(test:*)",
       "Bash(ruff check:*)",
-      "Bash(harbor --help:*)"
+      "Bash(harbor --help:*)",
+      "Bash(tctl workflow terminate:*)",
+      "Bash(temporal workflow terminate:*)"
     ]
   }
 }
